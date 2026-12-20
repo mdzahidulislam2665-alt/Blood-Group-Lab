@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blood Group Detection Lab</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial;text-align:center;padding:15px
+}
+h2{color:#ff647b}
+.sub{color:#9eafc7;font-size:13px}
+.lab{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin:20px 0
+}
+.well{
+ background:#172235;border:1px solid #46516c;
+ border-radius:15px;padding:12px 3px
+}
+.drop{
+ width:65px;height:65px;border-radius:50%;
+ margin:12px auto;background:#a51e36;
+ border:3px solid #ff8c9a;
+ display:grid;place-items:center;
+ font-size:22px;
+}
+button,select{
+ background:#172c48;color:white;
+ border:1px solid #42c9ed;
+ border-radius:9px;padding:11px;margin:4px;
+ max-width:100%
+}
+select{width:95%}
+.result{
+ background:#121f33;border:1px solid #38516f;
+ border-radius:15px;padding:20px;margin-top:18px
+}
+.group{font-size:55px;color:#ff657c;font-weight:bold}
+#explain{color:#b6d7ee;line-height:1.6}
+</style>
+</head>
+<body>
+
+<h2>🩸 BLOOD GROUP LAB</h2>
+<p class="sub">ABO + Rh Detection Simulator</p>
+
+<div class="lab">
+ <div class="well">
+  <b>Anti-A</b>
+  <div class="drop" id="a">🩸</div>
+  <select id="A">
+   <option value="">Select</option>
+   <option value="yes">Agglutination (+)</option>
+   <option value="no">No reaction (−)</option>
+  </select>
+ </div>
+
+ <div class="well">
+  <b>Anti-B</b>
+  <div class="drop" id="b">🩸</div>
+  <select id="B">
+   <option value="">Select</option>
+   <option value="yes">Agglutination (+)</option>
+   <option value="no">No reaction (−)</option>
+  </select>
+ </div>
+
+ <div class="well">
+  <b>Anti-D</b>
+  <div class="drop" id="d">🩸</div>
+  <select id="D">
+   <option value="">Select</option>
+   <option value="yes">Agglutination (+)</option>
+   <option value="no">No reaction (−)</option>
+  </select>
+ </div>
+</div>
+
+<button onclick="detect()">🔬 DETECT BLOOD GROUP</button>
+<button onclick="resetLab()">RESET</button>
+
+<div class="result">
+ <p class="sub">DETECTED BLOOD GROUP</p>
+ <div class="group" id="result">?</div>
+ <p id="explain">Select all three reactions.</p>
+</div>
+
+<script>
+function detect(){
+ let A=document.getElementById("A").value;
+ let B=document.getElementById("B").value;
+ let D=document.getElementById("D").value;
+
+ if(!A||!B||!D){
+  alert("Please select all three reactions!");
+  return;
+ }
+
+ let abo;
+ if(A==="yes"&&B==="yes") abo="AB";
+ else if(A==="yes") abo="A";
+ else if(B==="yes") abo="B";
+ else abo="O";
+
+ let rh=D==="yes"?"+":"−";
+ let group=abo+rh;
+
+ document.getElementById("result").innerText=group;
+
+ document.getElementById("explain").innerHTML=
+ "Anti-A: "+(A==="yes"?"Positive":"Negative")+"<br>"+
+ "Anti-B: "+(B==="yes"?"Positive":"Negative")+"<br>"+
+ "Anti-D: "+(D==="yes"?"Positive":"Negative")+"<br>"+
+ "<b>Detected Group: "+group+"</b>";
+
+ ["a","b","d"].forEach((id,i)=>{
+  let val=[A,B,D][i];
+  let el=document.getElementById(id);
+  el.innerText=val==="yes"?"●":"🩸";
+  el.style.background=val==="yes"?"#ffb1ba":"#a51e36";
+ });
+}
+function resetLab(){
+ ["A","B","D"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("result").innerText="?";
+ document.getElementById("explain").innerText=
+ "Select all three reactions.";
+ ["a","b","d"].forEach(id=>{
+  document.getElementById(id).innerText="🩸";
+  document.getElementById(id).style.background="#a51e36";
+ });
+}
+</script>
+</body>
+</html>
